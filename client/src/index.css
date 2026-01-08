@@ -1,0 +1,100 @@
+/* --- RESET & VARIABLES --- */
+:root {
+  --primary: #FF4757;      /* Vibrant Food Red */
+  --primary-dark: #e84148;
+  --secondary: #2ED573;    /* Success Green */
+  --dark: #2F3542;
+  --light: #F1F2F6;
+  --white: #FFFFFF;
+  --gray: #A4B0BE;
+  --shadow: 0 10px 20px rgba(0,0,0,0.08);
+  --radius: 16px;
+  --font: 'Poppins', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background-color: var(--light);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- LAYOUT UTILITIES --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- COMPONENTS --- */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 0.95rem;
+  outline: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-secondary { background: var(--secondary); color: var(--white); }
+.btn-outline { border: 2px solid var(--primary); background: transparent; color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: var(--white); }
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+.btn-block { width: 100%; display: block; }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+.card:hover { transform: translateY(-5px); }
+
+.badge {
+  background: var(--white);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.input-group { margin-bottom: 20px; text-align: left; }
+.input-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; color: var(--gray); }
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #dfe4ea;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+.input-group input:focus { border-color: var(--primary); outline: none; }
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+  .desktop-only { display: none; }
+}
